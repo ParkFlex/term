@@ -1,0 +1,12 @@
+[package]
+name = "parkglex_qr"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+iced = { version = "0.14.0", features = [ "qr_code", "tokio", "sipper" ] }
+iced_aw = "0.13.0"
+reqwest = { version = "0.13.1", features = [ "stream" ] }
+reqwest-eventsource = "0.6.0"
+serde = "1.0.228"
+toml = "0.9.11"

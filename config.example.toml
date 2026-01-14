@@ -1,0 +1,4 @@
+base_url = "http://127.0.0.1:8080" # URL for API, will be used by the temrinal
+public_url = "http://hrairoo:8080" # URL to be put in the QR code
+term_type = "Exit" # Either "Enter" or "Exit"
+size = 800  # QR code size
