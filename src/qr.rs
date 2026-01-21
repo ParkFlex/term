@@ -1,6 +1,7 @@
 use iced::task::{Straw, sipper};
 use iced::futures::StreamExt;
-use reqwest_eventsource::{Event, EventSource};
+use reqwest_eventsource::{EventSource, Event};
+
 
 use crate::config::{TermConfig, TermType};
 
@@ -13,7 +14,11 @@ pub fn fetch_qr(config: TermConfig) -> impl Straw<(), String, reqwest_eventsourc
             TermType::Exit => "/leave/",
         };
 
-        let mut es = EventSource::get(format!("{}/term/{}", config.base_url, tail));
+        let client = reqwest::Client::builder().build().unwrap();
+
+        let rb: reqwest::RequestBuilder = client.get(format!("{}/term/{}", config.base_url, tail));
+
+        let mut es = EventSource::new(rb).unwrap();
 
         while let Some(ev) = es.next().await {
             match ev {
@@ -27,7 +32,7 @@ pub fn fetch_qr(config: TermConfig) -> impl Straw<(), String, reqwest_eventsourc
                 },
 
                 Err(err) => {
-                    println!("Err: {}", err);
+                    println!("Err: {:?}", err);
                     es.close();
                     return Err(err)
                 }

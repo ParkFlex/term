@@ -16,11 +16,13 @@
           libxkbcommon
           vulkan-loader
           wayland
+          openssl
         ];
         nativeInputs = with pkgs; [
           cargo
           pkg-config
           rust-bin.stable.latest.default
+          openssl
         ];
       in
         {
